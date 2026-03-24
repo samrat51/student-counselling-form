@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Counselling Form</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --brand-dark: #065f46;
+    --brand: #0f8a61;
+    --brand-light: #16a34a;
+    --brand-soft: #e8fff4;
+    --ink: #1f2937;
+    --muted: #64748b;
+    --line: #d7e4dd;
+    --card: rgba(255, 255, 255, 0.92);
+    --shadow-lg: 0 24px 60px rgba(6, 95, 70, 0.16);
+    --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
+    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --transition: 220ms ease;
+  }
+
+  html { scroll-behavior: smooth; }
+  * { -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(34, 197, 94, 0.10), transparent 30%),
+      radial-gradient(circle at top right, rgba(15, 138, 97, 0.12), transparent 26%),
+      linear-gradient(145deg, #edfdf5 0%, #f8fffc 45%, #e9fff7 100%);
+    color: var(--ink);
+  }
+
+  .page-shell {
+    min-height: 100vh;
+    padding: 0 18px 40px;
+  }
+
+  .header {
+    max-width: 1120px;
+    margin: 28px auto 0;
+    background: linear-gradient(135deg, #064e3b 0%, #0f8a61 48%, #16a34a 100%);
+    color: white;
+    padding: 26px 28px;
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .header::before,
+  .header::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.10);
+    filter: blur(2px);
+  }
+
+  .header::before {
+    width: 220px;
+    height: 220px;
+    right: -60px;
+    top: -90px;
+  }
+
+  .header::after {
+    width: 160px;
+    height: 160px;
+    left: -40px;
+    bottom: -70px;
+  }
+
+  .brand-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .brand-mark {
+    width: 92px;
+    height: 92px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.98);
+    color: var(--brand-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 4px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    flex: 0 0 92px;
+  }
+
+  .brand-copy h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-copy p {
+    margin: 7px 0 0;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.88);
+  }
+
+  .brand-badge {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    text-align: right;
+    backdrop-filter: blur(8px);
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    background: var(--card);
+    padding: 34px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+
+  .container.submitting {
+    opacity: 0.72;
+    transform: translateY(8px) scale(0.995);
+    pointer-events: none;
+  }
+
+  .section-title {
+    margin: 30px 0 16px;
+    color: var(--brand-dark);
+    font-size: 20px;
+    font-weight: 800;
+    border-left: 5px solid var(--brand-light);
+    padding-left: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .language-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .language-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 12px 24px;
+    align-items: start;
+  }
+
+  .language-followup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .result-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    width: 100%;
+  }
+
+  .result-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .language-followup select,
+  .language-followup input {
+    width: 100%;
+  }
+
+  .study-followup {
+    margin-top: 14px;
+    max-width: 420px;
+  }
+
+  .preference-block,
+  .higher-qualification-block,
+  .qualification-card {
+    border: 1px solid #d8f1e3;
+    background: linear-gradient(180deg, #fbfffd, #f3fff8);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px rgba(15, 138, 97, 0.05);
+  }
+
+  .preference-block-title,
+  .higher-qualification-head h4 {
+    margin: 0;
+    color: var(--brand-dark);
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .study-pref-head,
+  .higher-qualification-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .pref-actions,
+  .qualification-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field.full {
+    grid-column: 1 / -1;
+  }
+
+  label.main-label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: #22313f;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition), background var(--transition);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(15, 138, 97, 0.12);
+    transform: translateY(-1px);
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .gender-options {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 2px;
+    flex-wrap: wrap;
+  }
+
+  .gender-options label,
+  .checkbox-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .gender-options input,
+  .checkbox-line input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--brand);
+  }
+
+  .status-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 220px));
+    gap: 12px;
+  }
+
+  .status-box {
+    position: relative;
+  }
+
+  .status-box input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .status-box span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid #cfe7d7;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #334155;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition), transform var(--transition);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  }
+
+  .status-box input:checked + span {
+    border-color: var(--brand);
+    background: #ecfdf3;
+    color: var(--brand-dark);
+    box-shadow: 0 0 0 4px rgba(15, 138, 97, 0.10);
+    transform: translateY(-1px);
+  }
+
+  .status-box span:hover {
+    border-color: #9fd3b3;
+  }
+
+  .qualification-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: var(--brand-dark);
+  }
+
+  .qualification-head input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: 0 0 auto;
+    accent-color: var(--brand);
+  }
+
+  .status-options {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin: 2px 0 14px 0;
+    flex-wrap: wrap;
+  }
+
+  .status-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .status-options input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--brand);
+  }
+
+  .qualification-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr 140px;
+    gap: 14px;
+    align-items: end;
+  }
+
+  .mini-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-field label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #475569;
+  }
+
+  .language-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px 18px;
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand-light));
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    box-shadow: 0 16px 34px rgba(6, 95, 70, 0.22);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(6, 95, 70, 0.28);
+    filter: saturate(1.05);
+  }
+
+  button:active { transform: translateY(0); }
+
+  .secondary-btn {
+    width: auto;
+    min-width: 160px;
+    margin-top: 0;
+    padding: 12px 18px;
+    background: #ffffff;
+    color: var(--brand-dark);
+    border: 1px solid #b7ddc7;
+    box-shadow: 0 10px 24px rgba(6, 95, 70, 0.10);
+  }
+
+  .secondary-btn:hover {
+    box-shadow: 0 14px 28px rgba(6, 95, 70, 0.14);
+    filter: none;
+  }
+
+  .secondary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    filter: none;
+  }
+
+  .remove-pref-btn {
+    width: auto;
+    margin-top: 0;
+    padding: 10px 14px;
+    background: #fff1f2;
+    color: #b42318;
+    border: 1px solid #fecdd3;
+    box-shadow: none;
+  }
+
+  .remove-pref-btn:hover {
+    box-shadow: none;
+    filter: none;
+  }
+
+  #thankyou {
+    display: none;
+    text-align: center;
+    padding: 70px 36px;
+    animation: fadeUp 500ms ease both;
+  }
+
+  #thankyou h1 {
+    color: var(--brand-dark);
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  #thankyou p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 24px;
+  }
+
+  #thankyou button {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .form-message {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .form-message.error {
+    display: block;
+    background: #fff1f2;
+    color: #b42318;
+    border: 1px solid #fecdd3;
+  }
+
+  .form-message.success {
+    display: block;
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .fade-section { animation: fadeUp 460ms ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .grid-2,
+    .qualification-grid,
+    .language-grid,
+    .language-options,
+    .result-row,
+    .status-boxes {
+      grid-template-columns: 1fr;
+    }
+
+    .header {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 22px;
+    }
+
+    .brand-row { align-items: flex-start; }
+
+    .brand-copy h1 { font-size: 24px; }
+
+    .brand-mark {
+      width: 76px;
+      height: 76px;
+      flex-basis: 76px;
+      border-radius: 18px;
+      padding: 4px;
+      font-size: 24px;
+    }
+
+    .container {
+      margin: 18px auto 0;
+      padding: 22px;
+      border-radius: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <div class="header fade-section">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-mark" aria-label="Shama Abroad Studies logo">SA</div>
+        <div class="brand-copy">
+          <h1>SHAMA ABROAD STUDIES</h1>
+          <p>Future Redefined</p>
+        </div>
+      </div>
+      <div class="brand-badge">Bagbazar, Kathmandu<br>Contact: 01-5915508/9851418508</div>
+    </div>
+  </div>
+
+  <div class="container fade-section" id="formPage">
+    <form id="counsellingForm">
+      <div class="section-title">Personal Details</div>
+      <div class="grid-2">
+        <div class="field full">
+          <label class="main-label">Full Name</label>
+          <input type="text" name="full_name" required>
+        </div>
+
+        <div class="field">
+          <label class="main-label">Date of Birth</label>
+          <input type="text" name="dob" placeholder="DD/MM/YYYY">
+        </div>
+
+        <div class="field">
+          <label class="main-label">Gender</label>
+          <div class="gender-options">
+            <label><input type="radio" name="sex" value="Male" required> Male</label>
+            <label><input type="radio" name="sex" value="Female"> Female</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="main-label">Marital Status</label>
+          <select name="marital_status" id="marital_status">
+            <option value="">Select marital status</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+          </select>
+        </div>
+
+        <div class="field" id="dependent_field" style="display:none;">
+          <label class="main-label">Apply with Dependent?</label>
+          <select name="apply_with_dependent" id="apply_with_dependent">
+            <option value="">Select option</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label class="main-label">Address</label>
+          <textarea name="address"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="main-label">Mobile Number</label>
+          <input type="tel" name="mobile" required oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        </div>
+
+        <div class="field">
+          <label class="main-label">Email Address</label>
+          <input type="email" name="email" required>
+        </div>
+      </div>
+
+      <div class="section-title">Academic Qualification</div>
+
+      <div class="qualification-card">
+        <div class="qualification-head">
+          <input type="checkbox" name="qualification" value="SLC/SEE" id="qual-slc">
+          <span>SLC/SEE</span>
+        </div>
+        <div class="qualification-grid" style="grid-template-columns: 160px 160px;">
+          <div class="mini-field">
+            <label>Passed Year</label>
+            <input type="text" name="slc_year" data-qual="slc" maxlength="4" placeholder="YYYY" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          </div>
+          <div class="mini-field">
+            <label>GPA / %</label>
+            <input type="number" name="slc_score" data-qual="slc" placeholder="0.00 - 100.00" min="0" max="100" step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <div class="qualification-card">
+        <div class="qualification-head">
+          <input type="checkbox" name="qualification" value="+2 / NEB / Diploma" id="qual-neb">
+          <span>+2 / NEB / Diploma</span>
+        </div>
+        <div class="qualification-grid">
+          <div class="mini-field">
+            <label>Passed Year</label>
+            <input type="text" name="neb_year" data-qual="neb" maxlength="4" placeholder="YYYY" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          </div>
+          <div class="mini-field">
+            <label>Stream/Faculty</label>
+            <input type="text" name="neb_stream" data-qual="neb" placeholder="Enter stream/faculty">
+          </div>
+          <div class="mini-field">
+            <label>GPA / %</label>
+            <input type="number" name="neb_score" data-qual="neb" placeholder="0.00 - 100.00" min="0" max="100" step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <div id="higherQualificationsContainer"></div>
+      <div class="qualification-actions">
+        <button type="button" id="addHigherQualificationBtn" class="secondary-btn" disabled>Add More</button>
+      </div>
+
+      <div class="section-title">Language Scores</div>
+      <div class="language-layout">
+        <div class="field">
+          <label class="main-label">Status</label>
+          <div class="status-boxes">
+            <label class="status-box">
+              <input type="radio" name="language_status" value="Done" id="language-done" checked>
+              <span>Done</span>
+            </label>
+            <label class="status-box">
+              <input type="radio" name="language_status" value="Not Yet Done" id="language-not-yet-done">
+              <span>Not Yet Done</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="language_test_options">
+          <label class="main-label">Select Test(s)</label>
+          <div class="language-options">
+            <label class="checkbox-line"><input type="checkbox" name="course_details" value="English Proficiency Test" id="test-english"> English Proficiency Test</label>
+            <label class="checkbox-line"><input type="checkbox" name="course_details" value="Korean Language (TOPIK)" id="test-topik"> Korean Language (TOPIK)</label>
+            <label class="checkbox-line"><input type="checkbox" name="course_details" value="Result Waiting" id="test-result-waiting"> Result Waiting</label>
+            <label class="checkbox-line"><input type="checkbox" name="course_details" value="Other" id="test-other"> Other</label>
+          </div>
+        </div>
+
+        <div class="field language-followup" id="language_result_field" style="display:none;">
+          <div class="status-boxes" id="not_yet_done_options" style="display:none;">
+            <label class="status-box">
+              <input type="radio" name="not_yet_done_option" value="Need Class" id="need-class-option">
+              <span>Need Class</span>
+            </label>
+            <label class="status-box">
+              <input type="radio" name="not_yet_done_option" value="Waiver" id="waiver-option">
+              <span>Waiver</span>
+            </label>
+          </div>
+
+          <label class="main-label" id="test_type_label" style="display:none;">Test Type</label>
+
+          <select name="english_test_dropdown" id="english_test_dropdown" style="display:none;">
+            <option value="">Select English proficiency test</option>
+            <option value="IELTS">IELTS</option>
+            <option value="PTE">PTE</option>
+            <option value="Duolingo">Duolingo</option>
+            <option value="TOEFL">TOEFL</option>
+          </select>
+
+          <select name="topik_level_dropdown" id="topik_level_dropdown" style="display:none;">
+            <option value="">Select TOPIK level</option>
+            <option value="TOPIK Level 1">TOPIK Level 1</option>
+            <option value="TOPIK Level 2">TOPIK Level 2</option>
+            <option value="TOPIK Level 3">TOPIK Level 3</option>
+            <option value="TOPIK Level 4">TOPIK Level 4</option>
+            <option value="TOPIK Level 5">TOPIK Level 5</option>
+            <option value="TOPIK Level 6">TOPIK Level 6</option>
+          </select>
+
+          <select name="preferred_test_dropdown" id="preferred_test_dropdown" style="display:none;">
+            <option value="">Select preferred test</option>
+            <option value="IELTS">IELTS</option>
+            <option value="PTE">PTE</option>
+            <option value="Duolingo">Duolingo</option>
+            <option value="TOEFL">TOEFL</option>
+            <option value="Korean Language (TOPIK)">Korean Language (TOPIK)</option>
+          </select>
+
+          <select name="result_waiting_dropdown" id="result_waiting_dropdown" style="display:none;">
+            <option value="">Select test type</option>
+            <option value="IELTS">IELTS</option>
+            <option value="PTE">PTE</option>
+            <option value="Duolingo">Duolingo</option>
+            <option value="TOEFL">TOEFL</option>
+            <option value="Korean Language (TOPIK)">Korean Language (TOPIK)</option>
+          </select>
+
+          <label class="main-label" id="other_test_label" style="display:none;">Other</label>
+          <input type="text" name="other_test_value" id="other_test_value" placeholder="Enter other test" style="display:none;">
+
+          <div class="result-row" id="english_result_row" style="display:none;">
+            <div class="result-box">
+              <label class="main-label" id="language_score_label" style="display:none;">Overall Result</label>
+              <input type="number" name="language_score" id="language_score" placeholder="Enter overall result" step="0.1" disabled style="display:none;">
+            </div>
+            <div class="result-box">
+              <label class="main-label" id="not_less_than_label" style="display:none;">Minimum Band</label>
+              <input type="number" name="not_less_than" id="not_less_than" placeholder="Enter minimum band / score" step="0.1" disabled style="display:none;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Study Preference</div>
+      <div id="studyPreferencesContainer"></div>
+      <div class="pref-actions">
+        <button type="button" id="addStudyPreferenceBtn" class="secondary-btn">Add More</button>
+      </div>
+
+      <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+      <button type="submit">Submit Form</button>
+    </form>
+  </div>
+
+  <div class="container" id="thankyou">
+    <h1>Thank You for submitting</h1>
+    <p>Your response has been recorded successfully.</p>
+    <button onclick="location.reload()">Submit Another Response</button>
+  </div>
+</div>
+
+<script>
+// The current Apps Script URL is set below.
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbkFzTZq3VkTkDjRp626_qgGb3Q1a8Qf22ImQhnl1HLgY2XbtlgsJi-aJNFy-VlLiT/exec";
+
+const form = document.getElementById("counsellingForm");
+const formPage = document.getElementById("formPage");
+const thankyou = document.getElementById("thankyou");
+const formMessage = document.getElementById("formMessage");
+
+const qualificationRules = {
+  slc: document.getElementById("qual-slc"),
+  neb: document.getElementById("qual-neb")
+};
+
+const addHigherQualificationBtn = document.getElementById("addHigherQualificationBtn");
+const higherQualificationsContainer = document.getElementById("higherQualificationsContainer");
+
+const languageDoneRadio = document.getElementById("language-done");
+const languageNotYetDoneRadio = document.getElementById("language-not-yet-done");
+const languageTestOptions = document.getElementById("language_test_options");
+const englishCheckbox = document.getElementById("test-english");
+const topikCheckbox = document.getElementById("test-topik");
+const resultWaitingCheckbox = document.getElementById("test-result-waiting");
+const otherCheckbox = document.getElementById("test-other");
+const notYetDoneOptions = document.getElementById("not_yet_done_options");
+const needClassOption = document.getElementById("need-class-option");
+const waiverOption = document.getElementById("waiver-option");
+const languageResultField = document.getElementById("language_result_field");
+const englishResultRow = document.getElementById("english_result_row");
+const languageScoreInput = document.getElementById("language_score");
+const notLessThanLabel = document.getElementById("not_less_than_label");
+const notLessThanInput = document.getElementById("not_less_than");
+const testTypeLabel = document.getElementById("test_type_label");
+const languageScoreLabel = document.getElementById("language_score_label");
+const preferredTestDropdown = document.getElementById("preferred_test_dropdown");
+const resultWaitingDropdown = document.getElementById("result_waiting_dropdown");
+const otherTestLabel = document.getElementById("other_test_label");
+const otherTestValue = document.getElementById("other_test_value");
+const englishTestDropdown = document.getElementById("english_test_dropdown");
+const topikLevelDropdown = document.getElementById("topik_level_dropdown");
+
+const studyPreferencesContainer = document.getElementById("studyPreferencesContainer");
+const addStudyPreferenceBtn = document.getElementById("addStudyPreferenceBtn");
+const maritalStatusSelect = document.getElementById("marital_status");
+const dependentField = document.getElementById("dependent_field");
+const dependentSelect = document.getElementById("apply_with_dependent");
+
+function setFormMessage(message, type = "error") {
+  formMessage.textContent = message;
+  formMessage.className = `form-message ${type}`;
+}
+
+function clearFormMessage() {
+  formMessage.textContent = "";
+  formMessage.className = "form-message";
+}
+
+function updateDependentField() {
+  const showDependent = maritalStatusSelect && maritalStatusSelect.value === "Married";
+  if (dependentField) dependentField.style.display = showDependent ? "flex" : "none";
+  if (dependentSelect) {
+    dependentSelect.required = showDependent;
+    if (!showDependent) dependentSelect.value = "";
+  }
+}
+
+function validateBaseQualification(key) {
+  const checkbox = qualificationRules[key];
+  if (!checkbox || !checkbox.checked) return false;
+  const inputs = [...document.querySelectorAll(`[data-qual="${key}"]`)];
+  return inputs.every((input) => String(input.value || "").trim() !== "");
+}
+
+function updateHigherQualificationButtonState() {
+  addHigherQualificationBtn.disabled = !(validateBaseQualification("slc") && validateBaseQualification("neb"));
+}
+
+function updateQualificationRequirements() {
+  Object.entries(qualificationRules).forEach(([key, checkbox]) => {
+    const inputs = document.querySelectorAll(`[data-qual="${key}"]`);
+    const qualificationGrid = checkbox.closest(".qualification-card")?.querySelector(".qualification-grid");
+    if (qualificationGrid) qualificationGrid.style.display = "grid";
+
+    inputs.forEach((input) => {
+      input.disabled = !checkbox.checked;
+      input.required = checkbox.checked;
+      if (!checkbox.checked) input.value = "";
+    });
+  });
+
+  updateHigherQualificationButtonState();
+}
+
+function getHigherQualificationTemplate(index) {
+  return `
+    <div class="higher-qualification-block" data-higher-qual-index="${index}">
+      <div class="higher-qualification-head">
+        <h4>Additional Qualification ${index + 1}</h4>
+        <button type="button" class="remove-pref-btn remove-higher-qualification-btn">Remove</button>
+      </div>
+
+      <div class="field" style="margin-bottom:14px;">
+        <label class="main-label">Qualification Group</label>
+        <div class="status-boxes" style="grid-template-columns: repeat(2, minmax(220px, 260px));">
+          <label class="status-box">
+            <input type="radio" name="higher_qualification_group_${index}" value="+2 / NEB / Diploma" class="higher-qualification-group-radio">
+            <span>+2 / NEB / Diploma</span>
+          </label>
+          <label class="status-box">
+            <input type="radio" name="higher_qualification_group_${index}" value="University Degree" class="higher-qualification-group-radio">
+            <span>University Degree</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field higher-degree-type-field" style="max-width:320px; margin-bottom:14px; display:none;">
+        <label class="main-label">Qualification</label>
+        <select name="higher_degree_type_${index}" class="higher-degree-type">
+          <option value="Bachelors" selected>Bachelors Degree</option>
+          <option value="Masters">Masters Degree</option>
+        </select>
+      </div>
+
+      <div class="status-options" style="display:none;">
+        <label><input type="radio" name="higher_qualification_status_${index}" value="Completed" checked> Completed</label>
+        <label><input type="radio" name="higher_qualification_status_${index}" value="Not Completed" class="higher-not-completed"> Not Completed</label>
+      </div>
+
+      <div class="language-grid higher-degree-extra-fields" style="display:none; margin-bottom:14px;">
+        <div class="field">
+          <label class="main-label">University</label>
+          <select name="higher_university_name_${index}" class="higher-university-name">
+            <option value="">Select university</option>
+            <option value="Tribhuvan University (TU)">Tribhuvan University (TU)</option>
+            <option value="Pokhara University (PU)">Pokhara University (PU)</option>
+            <option value="Kathmandu University (KU)">Kathmandu University (KU)</option>
+            <option value="Purvanchal University">Purvanchal University</option>
+            <option value="Foreign University Affiliation">Foreign University Affiliation</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="main-label">Degree Duration</label>
+          <select name="higher_degree_duration_${index}" class="higher-degree-duration">
+            <option value="">Select degree duration</option>
+            <option value="1 year">1 year</option>
+            <option value="2 years">2 years</option>
+            <option value="3 years">3 years</option>
+            <option value="4 years">4 years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="qualification-grid" style="display:none;">
+        <div class="mini-field">
+          <label>Passed Year</label>
+          <input type="text" name="higher_qualification_year_${index}" maxlength="4" placeholder="YYYY" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        </div>
+        <div class="mini-field">
+          <label class="higher-stream-label">Stream/Faculty</label>
+          <input type="text" name="higher_qualification_course_${index}" class="higher-course-input" placeholder="Enter stream/faculty">
+        </div>
+        <div class="mini-field">
+          <label>GPA / %</label>
+          <input type="number" name="higher_qualification_score_${index}" placeholder="0.00 - 100.00" min="0" max="100" step="0.01">
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateHigherQualificationTitles() {
+  [...higherQualificationsContainer.querySelectorAll(".higher-qualification-block")].forEach((block, index) => {
+    block.dataset.higherQualIndex = index;
+    const title = block.querySelector(".higher-qualification-head h4");
+    if (title) title.textContent = `Additional Qualification ${index + 1}`;
+  });
+}
+
+function hasValidCompletedBachelorBefore(currentBlock) {
+  const blocks = [...higherQualificationsContainer.querySelectorAll(".higher-qualification-block")];
+  const currentIndex = blocks.indexOf(currentBlock);
+
+  return blocks.slice(0, currentIndex).some((block) => {
+    const selectedGroup = [...block.querySelectorAll(".higher-qualification-group-radio")].find((radio) => radio.checked)?.value || "";
+    const degreeType = block.querySelector(".higher-degree-type")?.value || "";
+    const status = block.querySelector('input[name^="higher_qualification_status_"]:checked')?.value || "Completed";
+    const year = block.querySelector('input[name^="higher_qualification_year_"]')?.value?.trim() || "";
+    const course = block.querySelector(".higher-course-input")?.value?.trim() || "";
+    const score = block.querySelector('input[name^="higher_qualification_score_"]')?.value?.trim() || "";
+    const university = block.querySelector(".higher-university-name")?.value?.trim() || "";
+    const degreeDuration = block.querySelector(".higher-degree-duration")?.value?.trim() || "";
+
+    return selectedGroup === "University Degree" &&
+      degreeType === "Bachelors" &&
+      status === "Completed" &&
+      year && course && score && university && degreeDuration;
+  });
+}
+
+function updateHigherQualificationBlock(block) {
+  const groupRadios = [...block.querySelectorAll(".higher-qualification-group-radio")];
+  const selectedGroup = groupRadios.find((radio) => radio.checked)?.value || "";
+  const degreeTypeField = block.querySelector(".higher-degree-type-field");
+  const degreeTypeExtras = block.querySelector(".higher-degree-extra-fields");
+  const degreeTypeSelect = block.querySelector(".higher-degree-type");
+  const universityNameInput = block.querySelector(".higher-university-name");
+  const degreeDurationInput = block.querySelector(".higher-degree-duration");
+  const statusRow = block.querySelector(".status-options");
+  const qualificationGrid = block.querySelector(".qualification-grid");
+  const inputs = block.querySelectorAll('input[type="text"], input[type="number"]');
+  const notCompleted = block.querySelector(".higher-not-completed")?.checked;
+  const yearLabel = block.querySelector('input[name^="higher_qualification_year_"]')?.closest(".mini-field")?.querySelector("label");
+  const scoreLabel = block.querySelector('input[name^="higher_qualification_score_"]')?.closest(".mini-field")?.querySelector("label");
+  const streamLabel = block.querySelector(".higher-stream-label");
+  const courseInput = block.querySelector(".higher-course-input");
+
+  if (yearLabel) yearLabel.textContent = notCompleted ? "Expected Completion Year" : "Passed Year";
+  if (scoreLabel) scoreLabel.textContent = notCompleted ? "Expected GPA / %" : "GPA / %";
+
+  const hasGroup = !!selectedGroup;
+  if (statusRow) statusRow.style.display = hasGroup ? "flex" : "none";
+  if (qualificationGrid) qualificationGrid.style.display = hasGroup ? "grid" : "none";
+  if (degreeTypeField) degreeTypeField.style.display = selectedGroup === "University Degree" ? "block" : "none";
+  if (degreeTypeExtras) degreeTypeExtras.style.display = selectedGroup === "University Degree" ? "grid" : "none";
+
+  if (degreeTypeSelect) {
+    degreeTypeSelect.disabled = selectedGroup !== "University Degree";
+    const mastersOption = [...degreeTypeSelect.options].find((opt) => opt.value === "Masters");
+    const canChooseMasters = hasValidCompletedBachelorBefore(block);
+    if (mastersOption) mastersOption.disabled = !canChooseMasters;
+
+    if (selectedGroup === "University Degree") {
+      if (!canChooseMasters) degreeTypeSelect.value = "Bachelors";
+      if (!degreeTypeSelect.value) degreeTypeSelect.value = "Bachelors";
+    }
+  }
+
+  if (universityNameInput) {
+    universityNameInput.disabled = selectedGroup !== "University Degree";
+    universityNameInput.required = selectedGroup === "University Degree";
+    if (selectedGroup !== "University Degree") universityNameInput.value = "";
+  }
+
+  if (degreeDurationInput) {
+    degreeDurationInput.disabled = selectedGroup !== "University Degree";
+    degreeDurationInput.required = selectedGroup === "University Degree";
+    if (selectedGroup !== "University Degree") degreeDurationInput.value = "";
+  }
+
+  if (selectedGroup === "+2 / NEB / Diploma") {
+    if (streamLabel) streamLabel.textContent = "Stream/Faculty";
+    if (courseInput) courseInput.placeholder = "Enter stream/faculty";
+  } else if (selectedGroup === "University Degree") {
+    if (streamLabel) streamLabel.textContent = "Faculty/Course";
+    if (courseInput) courseInput.placeholder = "Enter faculty/course";
+  } else {
+    if (streamLabel) streamLabel.textContent = "Stream/Faculty";
+    if (courseInput) courseInput.placeholder = "Enter stream/faculty";
+  }
+
+  groupRadios.forEach((radio) => {
+    radio.required = !hasGroup;
+  });
+
+  inputs.forEach((input) => {
+    input.disabled = !hasGroup;
+    input.required = hasGroup;
+    if (!hasGroup) input.value = "";
+  });
+}
+
+function addHigherQualification() {
+  const index = higherQualificationsContainer.querySelectorAll(".higher-qualification-block").length;
+  if (index >= 6) return;
+  higherQualificationsContainer.insertAdjacentHTML("beforeend", getHigherQualificationTemplate(index));
+  const block = higherQualificationsContainer.querySelector(`.higher-qualification-block[data-higher-qual-index="${index}"]`);
+  updateHigherQualificationBlock(block);
+  updateHigherQualificationTitles();
+}
+
+higherQualificationsContainer.addEventListener("change", (e) => {
+  const block = e.target.closest(".higher-qualification-block");
+  if (!block) return;
+  updateHigherQualificationBlock(block);
+  [...higherQualificationsContainer.querySelectorAll(".higher-qualification-block")].forEach((item) => {
+    if (item !== block) updateHigherQualificationBlock(item);
+  });
+});
+
+higherQualificationsContainer.addEventListener("click", (e) => {
+  const removeBtn = e.target.closest(".remove-higher-qualification-btn");
+  if (!removeBtn) return;
+  const block = removeBtn.closest(".higher-qualification-block");
+  if (!block) return;
+  block.remove();
+  updateHigherQualificationTitles();
+});
+
+addHigherQualificationBtn.addEventListener("click", () => {
+  if (addHigherQualificationBtn.disabled) return;
+  addHigherQualification();
+});
+
+function updateLanguageScoreRules() {
+  languageTestOptions.style.display = languageDoneRadio.checked ? "block" : "none";
+
+  if (languageNotYetDoneRadio.checked) {
+    [englishCheckbox, topikCheckbox, resultWaitingCheckbox, otherCheckbox].forEach((item) => {
+      item.checked = false;
+    });
+  } else {
+    needClassOption.checked = false;
+    waiverOption.checked = false;
+  }
+
+  const selectedTests = [
+    englishCheckbox.checked ? "English Proficiency Test" : null,
+    topikCheckbox.checked ? "Korean Language (TOPIK)" : null,
+    resultWaitingCheckbox.checked ? "Result Waiting" : null,
+    otherCheckbox.checked ? "Other" : null
+  ].filter(Boolean);
+
+  languageResultField.style.display = "none";
+  testTypeLabel.style.display = "none";
+  languageScoreLabel.style.display = "none";
+  notLessThanLabel.style.display = "none";
+  englishResultRow.style.display = "none";
+  otherTestLabel.style.display = "none";
+  notYetDoneOptions.style.display = "none";
+
+  [
+    englishTestDropdown,
+    topikLevelDropdown,
+    preferredTestDropdown,
+    resultWaitingDropdown,
+    otherTestValue,
+    languageScoreInput,
+    notLessThanInput
+  ].forEach((el) => {
+    el.style.display = "none";
+    el.required = false;
+    el.disabled = true;
+  });
+
+  if (languageNotYetDoneRadio.checked) {
+    languageResultField.style.display = "block";
+    notYetDoneOptions.style.display = "grid";
+
+    if (needClassOption.checked) {
+      testTypeLabel.style.display = "block";
+      testTypeLabel.textContent = "Preferred Test";
+      preferredTestDropdown.style.display = "block";
+      preferredTestDropdown.required = true;
+      preferredTestDropdown.disabled = false;
+    }
+    return;
+  }
+
+  if (selectedTests.length !== 1) return;
+
+  languageResultField.style.display = "block";
+  const selected = selectedTests[0];
+
+  if (selected === "English Proficiency Test") {
+    testTypeLabel.style.display = "block";
+    testTypeLabel.textContent = "Test Type";
+    englishTestDropdown.style.display = "block";
+    englishTestDropdown.required = true;
+    englishTestDropdown.disabled = false;
+
+    if (englishTestDropdown.value) {
+      englishResultRow.style.display = "grid";
+      languageScoreLabel.style.display = "block";
+      languageScoreLabel.textContent = "Overall Result";
+      notLessThanLabel.style.display = "block";
+      notLessThanLabel.textContent = "Minimum Band";
+      languageScoreInput.style.display = "block";
+      notLessThanInput.style.display = "block";
+      languageScoreInput.required = true;
+      notLessThanInput.required = true;
+      languageScoreInput.disabled = false;
+      notLessThanInput.disabled = false;
+
+      if (englishTestDropdown.value === "IELTS") {
+        languageScoreInput.min = "0.5";
+        languageScoreInput.max = "9.0";
+        languageScoreInput.step = "0.5";
+        notLessThanInput.min = "1.0";
+        notLessThanInput.max = "9.0";
+        notLessThanInput.step = "0.5";
+      } else if (englishTestDropdown.value === "PTE") {
+        languageScoreInput.min = "0";
+        languageScoreInput.max = "90";
+        languageScoreInput.step = "1";
+        notLessThanInput.min = "36";
+        notLessThanInput.max = "90";
+        notLessThanInput.step = "1";
+      } else if (englishTestDropdown.value === "Duolingo") {
+        languageScoreInput.min = "0";
+        languageScoreInput.max = "160";
+        languageScoreInput.step = "1";
+        notLessThanInput.min = "10";
+        notLessThanInput.max = "160";
+        notLessThanInput.step = "1";
+      } else if (englishTestDropdown.value === "TOEFL") {
+        languageScoreInput.min = "0";
+        languageScoreInput.max = "120";
+        languageScoreInput.step = "1";
+        notLessThanInput.min = "0";
+        notLessThanInput.max = "120";
+        notLessThanInput.step = "1";
+      }
+    }
+  } else if (selected === "Korean Language (TOPIK)") {
+    testTypeLabel.style.display = "block";
+    testTypeLabel.textContent = "Test Type";
+    topikLevelDropdown.style.display = "block";
+    topikLevelDropdown.required = true;
+    topikLevelDropdown.disabled = false;
+  } else if (selected === "Result Waiting") {
+    testTypeLabel.style.display = "block";
+    testTypeLabel.textContent = "Test Type";
+    resultWaitingDropdown.style.display = "block";
+    resultWaitingDropdown.required = true;
+    resultWaitingDropdown.disabled = false;
+  } else if (selected === "Other") {
+    otherTestLabel.style.display = "block";
+    otherTestValue.style.display = "block";
+    otherTestValue.required = true;
+    otherTestValue.disabled = false;
+  }
+}
+
+[englishCheckbox, topikCheckbox, resultWaitingCheckbox, otherCheckbox].forEach((checkbox) => {
+  checkbox.addEventListener("change", function() {
+    if (this.checked) {
+      [englishCheckbox, topikCheckbox, resultWaitingCheckbox, otherCheckbox].forEach((item) => {
+        if (item !== this) item.checked = false;
+      });
+    }
+    updateLanguageScoreRules();
+  });
+});
+
+languageDoneRadio.addEventListener("change", updateLanguageScoreRules);
+languageNotYetDoneRadio.addEventListener("change", updateLanguageScoreRules);
+needClassOption.addEventListener("change", updateLanguageScoreRules);
+waiverOption.addEventListener("change", updateLanguageScoreRules);
+englishTestDropdown.addEventListener("change", updateLanguageScoreRules);
+resultWaitingDropdown.addEventListener("change", updateLanguageScoreRules);
+preferredTestDropdown.addEventListener("change", updateLanguageScoreRules);
+
+function getStudyPreferenceTemplate(index) {
+  return `
+    <div class="preference-block" data-pref-index="${index}">
+      <div class="study-pref-head">
+        <div class="preference-block-title">Preference ${index + 1}</div>
+        ${index > 0 ? '<button type="button" class="remove-pref-btn remove-study-preference-btn">Remove</button>' : ''}
+      </div>
+
+      <div class="language-grid">
+        <div class="field">
+          <label class="main-label">Interested Country</label>
+          <select name="interested_country_${index + 1}" class="pref-country-select">
+            <option value="">Select interested country</option>
+            <option value="Australia">Australia</option>
+            <option value="United Kingdom (UK)">United Kingdom (UK)</option>
+            <option value="United States of America (USA)">United States of America (USA)</option>
+            <option value="Canada">Canada</option>
+            <option value="New Zealand">New Zealand</option>
+            <option value="South Korea">South Korea</option>
+            <option value="Europe">Europe</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field study-followup australia-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="australia-level-select" name="australia_level_${index + 1}">
+          <option value="">Select level</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Post Graduate Diploma">Post Graduate Diploma</option>
+          <option value="Masters">Masters</option>
+          <option value="Masters by Research">Masters by Research</option>
+        </select>
+      </div>
+      <div class="field study-followup australia-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="australia-course-input" name="australia_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup uk-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="uk-level-select" name="uk_level_${index + 1}">
+          <option value="">Select level</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Masters">Masters</option>
+          <option value="Masters by Research">Masters by Research</option>
+        </select>
+      </div>
+      <div class="field study-followup uk-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="uk-course-input" name="uk_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup usa-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="usa-level-select" name="usa_level_${index + 1}">
+          <option value="">Select preferred level</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Masters">Masters</option>
+          <option value="Doctor of Philosophy (Phd)">Doctor of Philosophy (Phd)</option>
+        </select>
+      </div>
+      <div class="field study-followup usa-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="usa-course-input" name="usa_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup canada-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="canada-level-select" name="canada_level_${index + 1}">
+          <option value="">Select preferred level</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Post Graduate (PG)">Post Graduate (PG)</option>
+          <option value="Masters">Masters</option>
+        </select>
+      </div>
+      <div class="field study-followup canada-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="canada-course-input" name="canada_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup newzealand-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="newzealand-level-select" name="newzealand_level_${index + 1}">
+          <option value="">Select preferred level</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Post Graduate Diploma">Post Graduate Diploma</option>
+          <option value="Masters">Masters</option>
+        </select>
+      </div>
+      <div class="field study-followup newzealand-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="newzealand-course-input" name="newzealand_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup southkorea-visa-field" style="display:none;">
+        <label class="main-label">Visa Type</label>
+        <select class="southkorea-visa-select" name="southkorea_visa_type_${index + 1}">
+          <option value="">Select visa type</option>
+          <option value="D2 Visa">D2 Visa</option>
+          <option value="D4 Visa">D4 Visa</option>
+        </select>
+      </div>
+      <div class="field study-followup southkorea-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="southkorea-level-select" name="southkorea_level_${index + 1}">
+          <option value="">Select preferred level</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Masters">Masters</option>
+        </select>
+      </div>
+      <div class="field study-followup southkorea-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="southkorea-course-input" name="southkorea_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup europe-country-field" style="display:none;">
+        <label class="main-label">European Countries</label>
+        <select class="europe-country-select" name="europe_country_${index + 1}">
+          <option value="">Select European country</option>
+          <option value="Finland">Finland</option>
+          <option value="Sweden">Sweden</option>
+          <option value="Malta">Malta</option>
+          <option value="Cyprus">Cyprus</option>
+        </select>
+      </div>
+      <div class="field study-followup europe-level-field" style="display:none;">
+        <label class="main-label">Preferred Level</label>
+        <select class="europe-level-select" name="europe_level_${index + 1}">
+          <option value="">Select preferred level</option>
+        </select>
+      </div>
+      <div class="field study-followup europe-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="europe-course-input" name="europe_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+
+      <div class="field study-followup other-country-field" style="display:none;">
+        <label class="main-label">Preferred Country</label>
+        <input type="text" class="other-country-input" name="other_preferred_country_${index + 1}" placeholder="Enter preferred country">
+      </div>
+      <div class="field study-followup other-course-field" style="display:none;">
+        <label class="main-label">Preferred Course</label>
+        <input type="text" class="other-course-input" name="other_preferred_course_${index + 1}" placeholder="Enter preferred course">
+      </div>
+    </div>
+  `;
+}
+
+function updatePreferenceTitles() {
+  [...studyPreferencesContainer.querySelectorAll(".preference-block")].forEach((block, index) => {
+    block.dataset.prefIndex = index;
+    const title = block.querySelector(".preference-block-title");
+    if (title) title.textContent = `Preference ${index + 1}`;
+  });
+}
+
+function updateStudyPreferenceBlock(block) {
+  const country = block.querySelector(".pref-country-select")?.value || "";
+  const show = (selector, visible) => {
+    const el = block.querySelector(selector);
+    if (el) el.style.display = visible ? "block" : "none";
+  };
+
+  [
+    ".australia-level-field", ".australia-course-field",
+    ".uk-level-field", ".uk-course-field",
+    ".usa-level-field", ".usa-course-field",
+    ".canada-level-field", ".canada-course-field",
+    ".newzealand-level-field", ".newzealand-course-field",
+    ".southkorea-visa-field", ".southkorea-level-field", ".southkorea-course-field",
+    ".europe-country-field", ".europe-level-field", ".europe-course-field",
+    ".other-country-field", ".other-course-field"
+  ].forEach((selector) => show(selector, false));
+
+  if (country === "Australia") {
+    show(".australia-level-field", true);
+    const level = block.querySelector(".australia-level-select");
+    level.required = true;
+    if (level.value) {
+      show(".australia-course-field", true);
+      block.querySelector(".australia-course-input").required = true;
+    }
+  } else if (country === "United Kingdom (UK)") {
+    show(".uk-level-field", true);
+    const level = block.querySelector(".uk-level-select");
+    level.required = true;
+    if (level.value) {
+      show(".uk-course-field", true);
+      block.querySelector(".uk-course-input").required = true;
+    }
+  } else if (country === "United States of America (USA)") {
+    show(".usa-level-field", true);
+    const level = block.querySelector(".usa-level-select");
+    level.required = true;
+    if (level.value) {
+      show(".usa-course-field", true);
+      block.querySelector(".usa-course-input").required = true;
+    }
+  } else if (country === "Canada") {
+    show(".canada-level-field", true);
+    const level = block.querySelector(".canada-level-select");
+    level.required = true;
+    if (level.value) {
+      show(".canada-course-field", true);
+      block.querySelector(".canada-course-input").required = true;
+    }
+  } else if (country === "New Zealand") {
+    show(".newzealand-level-field", true);
+    const level = block.querySelector(".newzealand-level-select");
+    level.required = true;
+    if (level.value) {
+      show(".newzealand-course-field", true);
+      block.querySelector(".newzealand-course-input").required = true;
+    }
+  } else if (country === "South Korea") {
+    show(".southkorea-visa-field", true);
+    const visa = block.querySelector(".southkorea-visa-select");
+    visa.required = true;
+    if (visa.value === "D2 Visa") {
+      show(".southkorea-level-field", true);
+      const level = block.querySelector(".southkorea-level-select");
+      level.required = true;
+      if (level.value) {
+        show(".southkorea-course-field", true);
+        block.querySelector(".southkorea-course-input").required = true;
+      }
+    }
+  } else if (country === "Europe") {
+    show(".europe-country-field", true);
+    const europeCountry = block.querySelector(".europe-country-select");
+    europeCountry.required = true;
+    const europeLevel = block.querySelector(".europe-level-select");
+    const previousLevel = europeLevel.value;
+    let levelOptions = ['<option value="">Select preferred level</option>'];
+
+    if (["Finland","Sweden","Cyprus"].includes(europeCountry.value)) {
+      levelOptions.push('<option value="Bachelors">Bachelors</option>');
+      levelOptions.push('<option value="Masters">Masters</option>');
+    } else if (europeCountry.value === "Malta") {
+      levelOptions.push('<option value="Diploma">Diploma</option>');
+      levelOptions.push('<option value="Bachelors">Bachelors</option>');
+      levelOptions.push('<option value="Masters">Masters</option>');
+    }
+
+    europeLevel.innerHTML = levelOptions.join("");
+    if ([...europeLevel.options].some((opt) => opt.value === previousLevel)) europeLevel.value = previousLevel;
+
+    if (europeCountry.value) {
+      show(".europe-level-field", true);
+      europeLevel.required = true;
+      if (europeLevel.value) {
+        show(".europe-course-field", true);
+        block.querySelector(".europe-course-input").required = true;
+      }
+    }
+  } else if (country === "Other") {
+    show(".other-country-field", true);
+    show(".other-course-field", true);
+    block.querySelector(".other-country-input").required = true;
+    block.querySelector(".other-course-input").required = true;
+  }
+}
+
+function addStudyPreference() {
+  const index = studyPreferencesContainer.querySelectorAll(".preference-block").length;
+  if (index >= 3) return;
+  studyPreferencesContainer.insertAdjacentHTML("beforeend", getStudyPreferenceTemplate(index));
+  updatePreferenceTitles();
+}
+
+studyPreferencesContainer.addEventListener("change", (e) => {
+  const block = e.target.closest(".preference-block");
+  if (!block) return;
+  updateStudyPreferenceBlock(block);
+});
+
+studyPreferencesContainer.addEventListener("click", (e) => {
+  const removeBtn = e.target.closest(".remove-study-preference-btn");
+  if (!removeBtn) return;
+  const block = removeBtn.closest(".preference-block");
+  if (!block) return;
+  block.remove();
+  updatePreferenceTitles();
+  addStudyPreferenceBtn.style.display = "inline-flex";
+});
+
+addStudyPreferenceBtn.addEventListener("click", () => {
+  const count = studyPreferencesContainer.querySelectorAll(".preference-block").length;
+  if (count >= 3) return;
+  addStudyPreference();
+  if (studyPreferencesContainer.querySelectorAll(".preference-block").length >= 3) {
+    addStudyPreferenceBtn.style.display = "none";
+  }
+});
+
+Object.values(qualificationRules).forEach((checkbox) => {
+  checkbox.addEventListener("change", updateQualificationRequirements);
+});
+
+document.querySelectorAll('[data-qual="slc"], [data-qual="neb"]').forEach((input) => {
+  input.addEventListener("input", updateHigherQualificationButtonState);
+  input.addEventListener("change", updateHigherQualificationButtonState);
+});
+
+if (maritalStatusSelect) {
+  maritalStatusSelect.addEventListener("change", updateDependentField);
+}
+
+updateQualificationRequirements();
+updateLanguageScoreRules();
+updateDependentField();
+addStudyPreference();
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const formData = new FormData(form);
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  clearFormMessage();
+  formPage.classList.add("submitting");
+  if (submitButton) submitButton.textContent = "Submitting...";
+
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error(`Server error: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Submission failed. Please try again.");
+    }
+
+    formPage.style.display = "none";
+    thankyou.style.display = "block";
+    thankyou.classList.add("fade-section");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (error) {
+    setFormMessage(error.message || "Submission failed. Please check the Apps Script deployment and try again.", "error");
+  } finally {
+    if (submitButton) submitButton.textContent = "Submit Form";
+    formPage.classList.remove("submitting");
+  }
+});
+</script>
+</body>
+</html>
